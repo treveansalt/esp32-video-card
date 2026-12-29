@@ -10,7 +10,7 @@ Turn an LCDWIKI E32R28T into a standalone greeting card. Power it on to see two 
 
 [Cheap Yellow Display](https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display/blob/main/cyd.md) is the nickname for the ESP32-2432S028, an inexpensive ESP32 board with a 2.8-inch touchscreen. This project targets the similar LCDWIKI E32R28T pictured below. Verify the model before flashing, since similar-looking boards can use different wiring.
 
-![LCDWIKI E32R28T with USB power and external speaker](https://aisalot.com/pocket-post/cyd.jpg)
+![LCDWIKI E32R28T with USB power and external speaker](docs/cyd.jpg)
 
 ## Make a card
 
@@ -75,7 +75,8 @@ Open http://127.0.0.1:8000/ and test with a disposable card. Commit the three re
 
 ## Scope and rights
 
-The original fixed-media card was tested on hardware. The reusable version changes storage, rendering and voice generation. Verify the complete USB installation on your own board. The linked demonstration is hosted separately on Aisalot. It is not bundled in generated cards.
+The original fixed-media card was tested on hardware. The reusable version changes storage, rendering and voice generation. Verify the complete USB installation on your own board. The demo recording and stills are for viewing only. They are not included in generated cards.
 
 No project licence has been granted yet. GitHub's template control allows making a repository copy. Ask the author for permission before redistributing or modifying the code beyond rights already granted. Dependencies retain their own terms. See [third-party notes](THIRD_PARTY.md).
+
 
