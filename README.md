@@ -6,6 +6,12 @@ Turn an LCDWIKI E32R28T into a standalone greeting card. Power it on to see two 
 
 [Watch the Rickroll demo on a real board](https://aisalot.com/pocket-post/#demo) · [USB installation guide](https://aisalot.com/pocket-post/#install)
 
+## What is a CYD?
+
+[Cheap Yellow Display](https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display/blob/main/cyd.md) is the nickname for the ESP32-2432S028, an inexpensive ESP32 board with a 2.8-inch touchscreen. This project targets the similar LCDWIKI E32R28T pictured below. Verify the model before flashing, since similar-looking boards can use different wiring.
+
+![LCDWIKI E32R28T with USB power and external speaker](https://aisalot.com/pocket-post/cyd.jpg)
+
 ## Make a card
 
 1. Use desktop Chrome or Edge and a USB data cable. Connect a compatible speaker to the board's speaker connector. Confirm you have the **classic ESP32, 4 MB, LCDWIKI E32R28T**. Other displays and pin layouts may need firmware changes.

@@ -9,10 +9,17 @@ section,aside{flex:1 1 340px;min-width:0}h2{font: bold 26px Georgia;margin:28px 
 label{display:block;font-weight:600;margin:12px 0}input,button,.action{display:block;width:100%;padding:12px;border-radius:9px;font:inherit;margin:6px 0;border:1px solid #9aab9e;background:#fffdf6;color:inherit}
 button,.action{cursor:pointer;background:#19574e;color:white;text-align:center;font-weight:bold;text-decoration:none}button:disabled{opacity:.6}#build{background:#a93a23}small{display:block}canvas{width:100%;display:block;border:14px solid #203d38;border-radius:18px;box-shadow:0 7px #112b28;margin:28px 0}#status{padding:14px;background:#e5eadc;border-radius:8px;overflow-wrap:anywhere}audio{width:100%}[hidden]{display:none!important}
 h1{font-size:clamp(38px,5.7vw,62px)}.demo{background:#173c36;color:#fff9ea;display:grid;grid-template-columns:4fr 5fr;align-items:center;gap:24px;padding:24px;border-radius:18px;margin:26px 0}.demo h2{margin:8px 0;font-size:32px}.demo small,.demo a{color:#ffcf9a;font-weight:bold;font-size:14px}.demo video{display:block;width:100%;aspect-ratio:16/9;border-radius:9px;background:black}#install{border-top:2px solid;margin:36px 0}li,details{margin-bottom:15px}summary{cursor:pointer;font-weight:bold}header{gap:12px;font-size:14px}@media(max-width:750px){.demo{grid-template-columns:1fr;padding:18px}}
+.about{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:28px}.about h2{margin-top:12px}.about figure{margin:0}.about img{display:block;width:100%;height:auto;border-radius:12px}.about figcaption{font-size:14px;margin-top:8px}@media(max-width:750px){.about{grid-template-columns:1fr;gap:6px}}
 </style>
 <header><a href="#install">USB instructions</a><a href="https://github.com/treveansalt/esp32-video-card">Guide & source ↗</a></header>
 <h1>CYD ESP32 video card generator</h1>
 <p>For LCDWIKI E32R28T · 4 MB ESP32 · Your files stay in this browser.</p>
+<section class="about">
+<div><h2>What’s a CYD?</h2>
+<p><strong>CYD stands for Cheap Yellow Display.</strong> Makers gave that nickname to the <a href="https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display/blob/main/cyd.md">ESP32-2432S028</a>, a low-cost yellow circuit board with an ESP32 microcontroller and a 2.8-inch touchscreen. The ESP32 runs your program and drives the screen, so you can build a little dashboard, clock or video player without wiring up a separate display.</p>
+<p>This generator is built for the <a href="https://www.lcdwiki.com/2.8inch_ESP32-32E_Display">LCDWIKI E32R28T</a>, a similar board. Check the model before installing. Once programmed, it plays your card from internal memory with just USB power and a connected speaker.</p></div>
+<figure><img src="https://aisalot.com/pocket-post/cyd.jpg" width="960" height="540" alt="Yellow LCDWIKI board in a clear case showing Happy Christmas RJ, with a USB cable and round speaker on the left"><figcaption>The LCDWIKI E32R28T in the demo, with an external speaker.</figcaption></figure>
+</section>
 <section class="demo" id="demo">
 <div><small>ON THE DEVICE &nbsp; / &nbsp; 14 SEC</small>
 <h2>Watch the Rickroll</h2>
