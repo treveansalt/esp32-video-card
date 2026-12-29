@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Post • ESP32 video cards</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:4vw;background:#f9f5e9;color:#173c36;font:17px/1.5 system-ui}
+header,main{display:flex;justify-content:space-between;gap:5%;flex-wrap:wrap}header{border-bottom:2px solid;padding-bottom:14px;font-weight:bold}
+a{color:inherit}h1{font: bold clamp(40px,6vw,76px)/1 Georgia;letter-spacing:-.05em;margin:42px 0 12px}
+section,aside{flex:1 1 340px;min-width:0}h2{font: bold 26px Georgia;margin:28px 0 12px}
+label{display:block;font-weight:600;margin:12px 0}input,button,.action{display:block;width:100%;padding:12px;border-radius:9px;font:inherit;margin:6px 0;border:1px solid #9aab9e;background:#fffdf6;color:inherit}
+button,.action{cursor:pointer;background:#19574e;color:white;text-align:center;font-weight:bold;text-decoration:none}button:disabled{opacity:.6}#build{background:#a93a23}small{display:block}canvas{width:100%;display:block;border:14px solid #203d38;border-radius:18px;box-shadow:0 7px #112b28;margin:28px 0}#status{padding:14px;background:#e5eadc;border-radius:8px;overflow-wrap:anywhere}audio{width:100%}[hidden]{display:none!important}
+</style>
+<header><span>✳ POCKET POST</span><a href="https://github.com/treveansalt/esp32-video-card">Guide & source ↗</a></header>
+<h1>Send a video card.</h1>
+<p>For LCDWIKI E32R28T · 4 MB ESP32 · Your files stay in this browser.</p>
+<main><section>
+<h2>01 &nbsp; Write your greeting</h2>
+<label>Message<input id="title" maxlength="17" value="Happy Christmas"></label>
+<label>Recipient<input id="person" maxlength="13" value="Alex"></label>
+<small>Use English letters, numbers and basic punctuation.</small>
+<h2>02 &nbsp; Add a voice</h2>
+<label>Optional recording instead of computer speech<input id="voice" type="file" accept="audio/*"></label>
+<small>Up to 8 seconds. Space out initials for speech, e.g. R J.</small>
+<button id="hear">Preview greeting</button><audio controls id="player" hidden></audio>
+<h2>03 &nbsp; Choose a clip</h2>
+<label>Video with sound<input id="clip" type="file" accept="video/*"></label>
+<small>Use a short MP4 or WebM you have permission to share. The first 8 seconds are centre-cropped to 4:3. Silent clips work too.</small>
+</section><aside>
+<canvas width="320" height="240" aria-label="Approximate greeting preview"></canvas>
+<h2>04 &nbsp; Make your card</h2>
+<button id="build">Generate install files</button>
+<p id="status" role="status">Choose a clip to start. Use desktop Chrome or Edge for USB installation.</p>
+<div id="result" hidden>
+<strong>Installing replaces the board’s firmware and media. Back up first.</strong>
+<p>Plug in the E32R28T, then select its USB serial port. Keep it connected until installation finishes.</p>
+<div id="usb"></div>
+<a class="action" id="save" download="video-card.bin">Download full flash image</a>
+<small>For a 4 MB classic ESP32 only. The download contains your personal media. Keep it private.</small></div>
+</aside></main>
+<script type="module" src="app.js"></script></html>

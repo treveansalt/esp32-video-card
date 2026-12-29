@@ -1,0 +1,7 @@
+.pio/
+.vscode/
+*.raw
+*.wav
+*.mjpg
+*.bin
+!docs/firmware/*.bin
