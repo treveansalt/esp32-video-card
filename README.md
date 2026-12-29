@@ -1,6 +1,6 @@
 # Pocket Post · ESP32 video greeting card
 
-**[Make a video card in your browser](https://treveansalt.github.io/esp32-video-card/)**
+**[Make a video card in your browser](https://aisalot.com/pocket-post/)**
 
 Turn an LCDWIKI E32R28T into a standalone greeting card. Power it on to see two lines of text and hear the greeting once. After at least 3.5 seconds, it loops your video with sound. Press EN to start over. No runtime Wi-Fi, SD card or computer required.
 
@@ -70,3 +70,4 @@ Open http://127.0.0.1:8000/ and test with a disposable card. Commit the three re
 The original fixed-media card was tested on hardware. The reusable version changes storage, rendering and voice generation. Verify the complete USB installation on your own board. No private recordings, example music, backups or personalised videos are distributed here.
 
 No project licence has been granted yet. GitHub's template control allows making a repository copy. Ask the author for permission before redistributing or modifying the code beyond rights already granted. Dependencies retain their own terms. See [third-party notes](THIRD_PARTY.md).
+
