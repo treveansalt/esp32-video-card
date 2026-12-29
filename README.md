@@ -1,16 +1,18 @@
-# CYD ESP32 video card generator
+# Ultimate RickRoll CYD ESP32 setup & ESP32 CYD Speech and Video message
 
-**[Make a video card in your browser](https://aisalot.com/pocket-post/)**
+[Set up a RickRoll](https://aisalot.com/ultimate-rickroll/) · [Create a speech and video message](https://aisalot.com/esp32-cyd-message/)
 
 Turn an LCDWIKI E32R28T into a standalone greeting card. Power it on to see two lines of text and hear the greeting once. After at least 3.5 seconds, it loops your video with sound. Press EN to start over. No runtime Wi-Fi, SD card or computer required.
 
-[Watch the Rickroll demo on a real board](https://aisalot.com/pocket-post/#demo) · [USB installation guide](https://aisalot.com/pocket-post/#install)
+[Watch the Rickroll demo on a real board](https://aisalot.com/ultimate-rickroll/#demo) · [USB installation guide](https://aisalot.com/esp32-cyd-message/#install)
 
 ## What is a CYD?
 
 [Cheap Yellow Display](https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display/blob/main/cyd.md) is the nickname for the ESP32-2432S028, an inexpensive ESP32 board with a 2.8-inch touchscreen. This project targets the similar LCDWIKI E32R28T pictured below. Verify the model before flashing, since similar-looking boards can use different wiring.
 
 ![LCDWIKI E32R28T with USB power and external speaker](docs/cyd.jpg)
+
+[Board used in this guide and testing on Amazon UK](https://www.amazon.co.uk/dp/B0H6LPQCNN)
 
 ## Make a card
 
@@ -53,7 +55,7 @@ The card starts with ASCII VCD1, followed by three little-endian uint32 values (
 
 ## Rebuild or customise
 
-Use **Use this template** on GitHub to make a copy. Update the links in this README and docs/index.html. To host your own editor, select Settings → Pages → Deploy from a branch → main → /docs. No server secrets are needed.
+Use **Use this template** on GitHub to make a copy. Update the links in this README and both page directories under docs/. To host your own editor, select Settings → Pages → Deploy from a branch → main → /docs. No server secrets are needed.
 
 Install PlatformIO Core, Python 3 and run these commands at the repository root.
 

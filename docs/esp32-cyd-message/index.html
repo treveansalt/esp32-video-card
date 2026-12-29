@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10102b"><meta name="description" content="Turn a short video into a keepsake. Type a greeting for the computer to read aloud or add a recording of your own voice. Your clip plays on repeat after the message.">
+<title>ESP32 CYD Speech and Video message</title>
+<link rel="stylesheet" href="../brand.css">
+</head><body class="message"><div class="shell">
+<header><a class="brand" href="https://aisalot.com/"><span class="brand-mark" aria-hidden="true">✳</span><span>AI'S <em>A LOT</em><small>THE BROWSER ARCADE</small></span></a>
+<nav><a href="https://aisalot.com/#projects">All projects</a><a href="#install">USB instructions</a><a href="../ultimate-rickroll/">RickRoll setup ↗</a></nav></header>
+<section class="hero"><div>
+<div class="tag">● Video greetings / LCDWIKI E32R28T</div>
+<h1 aria-label="ESP32 CYD Speech and Video message">ESP32 CYD<br><span>Speech and<br>Video message</span></h1><p>Turn a short video into a keepsake. Type a greeting for the computer to read aloud or add a recording of your own voice. Your clip plays on repeat after the message.</p>
+<div class="links"><a class="cta" href="#editor">Make a message ↓</a><a href="#board">What’s a CYD?</a></div>
+</div><figure><img src="../cyd.jpg" width="960" height="540" alt="Yellow LCDWIKI board in a clear case showing Happy Christmas RJ, with a USB cable and round speaker on the left"><figcaption>The LCDWIKI E32R28T in the demo, with an external speaker.</figcaption></figure>
+</section>
+<div class="label">4 MB ESP32 · 8 seconds of video <span>Files processed in your browser</span></div>
+<main id="editor"><section>
+<h2>01 &nbsp; Write your greeting</h2>
+<label>Message<input id="title" maxlength="17" value="Thinking of you"></label>
+<label>Recipient<input id="person" maxlength="13" value="Alex"></label>
+<small>Use English letters, numbers and basic punctuation.</small>
+<h2>02 &nbsp; Add a voice</h2>
+<label>Optional recording instead of computer speech<input id="voice" type="file" accept="audio/*"></label>
+<small>Up to 8 seconds. Space out initials for speech, e.g. R J.</small>
+<button id="hear">Preview greeting</button><audio controls id="player" hidden></audio>
+<h2>03 &nbsp; Choose a clip</h2>
+<label>Video with sound<input id="clip" type="file" accept="video/*"></label>
+<small>Use a short MP4 or WebM you have permission to share. The first 8 seconds are centre-cropped to 4:3. Silent clips work too.</small>
+</section><aside>
+<div class="label">Screen preview <span>320 × 240</span></div><canvas width="320" height="240" aria-label="Approximate greeting preview"></canvas>
+<h2>04 &nbsp; Make your card</h2>
+<button id="build">Generate install files</button>
+<p id="status" role="status">Choose a clip to start. Use desktop Chrome or Edge for USB installation.</p>
+<div id="result" hidden>
+<strong>Installing replaces the board’s firmware and media. Back up first.</strong>
+<p>Plug in the E32R28T, then select its USB serial port. Keep it connected until installation finishes.</p>
+<div id="usb"></div>
+<a class="action" id="save" download="video-card.bin">Download full flash image</a>
+<small>For a 4 MB classic ESP32 only. The download contains your personal media. Keep it private.</small></div>
+</aside></main>
+<section id="install">
+<h2>Send your card to a CYD ESP32</h2>
+<p><a href="https://www.amazon.co.uk/dp/B0H6LPQCNN" rel="noopener noreferrer" target="_blank">View the board used in this guide and testing on Amazon UK ↗</a></p>
+<p><strong>Check your board first.</strong> This build targets the LCDWIKI E32R28T with a classic ESP32 and 4 MB of flash. Other CYD models can have different displays and speaker wiring. Installing replaces the existing firmware and media. <a href="https://github.com/treveansalt/esp32-video-card#backup-and-manual-installation">Back up your board first.</a></p>
+<ol>
+<li>Open this page in <strong>Chrome or Edge on a computer</strong>. Enter your greeting, preview the voice and choose your video.</li>
+<li>Select <strong>Generate install files</strong>. When the card is ready, the USB button appears below the preview.</li>
+<li>Connect the board with a <strong>USB data cable</strong>. Close any serial monitor. Select <strong>Connect &amp; install via USB</strong>, choose the board’s USB serial port (often CH340), then click <strong>Connect</strong>.</li>
+<li>Choose <strong>Install</strong> and confirm. Keep the cable connected until installation finishes. You can skip the download button when installing directly.</li>
+<li>Press <strong>EN / RESET</strong> if the card doesn’t start. The greeting plays once, then the video loops. Press reset again to replay the greeting.</li>
+</ol>
+<details><summary>Missing port or connection failed?</summary><p>Try a different data cable and check the USB serial driver. Unplug and reconnect to identify which port belongs to your board. If it stalls while connecting, hold BOOT, tap EN, then release BOOT when the connection starts.</p></details>
+<a href="#editor">Back to the generator ↑</a>
+</section>
+
+<section class="split" id="board"><div><h2>What’s a CYD?</h2>
+<p><strong>CYD stands for Cheap Yellow Display.</strong> Makers gave that nickname to the <a href="https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display/blob/main/cyd.md">ESP32-2432S028</a>, a low-cost yellow circuit board with an ESP32 microcontroller and a 2.8-inch touchscreen. The ESP32 runs your program and drives the screen, so you can build a little dashboard, clock or video player without wiring up a separate display.</p>
+<p>This generator is built for the <a href="https://www.lcdwiki.com/2.8inch_ESP32-32E_Display">LCDWIKI E32R28T</a>, a similar board. Check the model before installing. Once programmed, it plays your card from internal memory with just USB power and a connected speaker.</p></div>
+<figure id="demo"><div class="label">● Example <span>14 seconds</span></div><video controls playsinline preload="none" aria-label="Rickroll playing on an LCDWIKI ESP32 video card" poster="../rickroll.jpg" src="../rickroll.mp4"></video>
+<figcaption>A Christmas greeting with a RickRoll at the end. Pick any clip you have permission to use.</figcaption></figure></section>
+<footer><a href="https://aisalot.com/">← AI’s a Lot</a><a href="https://github.com/treveansalt/esp32-video-card">Guide &amp; source ↗</a><a href="#editor">Back to editor ↑</a></footer>
+</div><script type="module" src="../app.js"></script></body></html>

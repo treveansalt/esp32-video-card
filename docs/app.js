@@ -118,7 +118,7 @@ async function install(media){
   const image=new Uint8Array(0x400000).fill(255)
   const parts=[]
   for(const [offset,name] of [[4096,'bootloader'],[32768,'partitions'],[65536,'firmware'],[0x190000,'card']]){
-    const bin=name==='card'?media:await (await fetchOK('./firmware/'+name+'.bin')).blob()
+    const bin=name==='card'?media:await (await fetchOK(new URL('./firmware/'+name+'.bin',import.meta.url))).blob()
     image.set(new Uint8Array(await bin.arrayBuffer()),offset)
     parts.push({offset,path:url(bin,'application/octet-stream')})
   }
@@ -129,7 +129,7 @@ async function install(media){
   if(!navigator.serial)return status('Download ready. USB installation needs desktop Chrome or Edge over HTTPS.')
   await import('https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module')
   const el=document.createElement('esp-web-install-button')
-  el.manifest=url(JSON.stringify({name:'CYD ESP32 video card generator',version:'1.0',builds:[{chipFamily:'ESP32',parts}]}),'application/json')
+  el.manifest=url(JSON.stringify({name:document.title,version:'1.0',builds:[{chipFamily:'ESP32',parts}]}),'application/json')
   const btn=document.createElement('button')
   btn.slot='activate'
   btn.textContent='Connect & install via USB'
