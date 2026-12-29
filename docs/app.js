@@ -22,7 +22,15 @@ function reset(){
     ctx.font='bold '+Math.min(i?48:30,490/s.length)+'px monospace'
     ctx.fillText(s,160,i?165:99,305)
   })
-  status('Preview your greeting or generate an install.')
+  if($('preset')){
+    const custom=$('clip').files.length>0
+    $('preset').hidden=custom
+    status(custom?'Using your uploaded video.':'Included RickRoll selected. Preview the greeting or generate install files.')
+  }else status('Preview your greeting or generate an install.')
+}
+if($('restore')) $('restore').onclick=()=>{
+  $('clip').value=''
+  reset()
 }
 document.querySelectorAll('input').forEach(el=>el.oninput=reset)
 reset()
@@ -74,8 +82,24 @@ function wait(v,event){
     v.onerror=()=>{clearTimeout(timer);reject(Error('Cannot decode video. Try H.264 MP4.'))}
   })
 }
+function cardHeader(voice,count){
+  const header=new Uint8Array(48), enc=new TextEncoder()
+  header.set(enc.encode('VCD1'))
+  header.set(u32(voice.length),4)
+  header.set(u32(count*800),8)
+  header.set(u32(count),12)
+  header.set(enc.encode(text()[0]),16)
+  header.set(enc.encode(text()[1]),34)
+  return header
+}
 async function pack(voice){
   const file=$('clip').files[0]
+  if(!file && $('preset')){
+    status('Preparing the included RickRoll…')
+    const clip=await (await fetchOK('./clip.bin')).blob()
+    if(clip.size!==501247)throw Error('Clip incomplete. Reload and try again.')
+    return new Blob([cardHeader(voice,76),voice,clip])
+  }
   if(!file||file.size>64000000)throw Error('Select a video under 64 MB.')
   const v=document.createElement('video')
   v.muted=true
@@ -88,13 +112,7 @@ async function pack(voice){
   try{track=await pcm(await file.arrayBuffer(),count*800)}
   catch{if(!confirm('No decodable soundtrack. Continue with silent video?'))throw Error('Choose another video.')
     track=new Uint8Array(count*800).fill(128)}
-  const header=new Uint8Array(48), enc=new TextEncoder()
-  header.set(enc.encode('VCD1'))
-  header.set(u32(voice.length),4)
-  header.set(u32(track.length),8)
-  header.set(u32(count),12)
-  header.set(enc.encode(text()[0]),16)
-  header.set(enc.encode(text()[1]),34)
+  const header=cardHeader(voice,count)
   const parts=[header,voice,track]
   const scale=Math.max(320/v.videoWidth,240/v.videoHeight)
   const w=v.videoWidth*scale,h=v.videoHeight*scale

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10102b"><meta name="description" content="Start with a sincere spoken greeting. Then surprise them with your own RickRoll clip on a tiny screen that keeps playing until they pull the plug.">
+<meta name="theme-color" content="#10102b"><meta name="description" content="Start with a sincere spoken greeting. Then surprise them with the included RickRoll clip on a tiny screen that keeps playing until they pull the plug.">
 <title>Ultimate RickRoll CYD ESP32 setup</title>
 <link rel="stylesheet" href="../brand.css">
 </head><body class="prank"><div class="shell">
@@ -9,10 +9,10 @@
 <nav><a href="https://aisalot.com/#projects">All projects</a><a href="#install">USB instructions</a><a href="../esp32-cyd-message/">Speech &amp; video ↗</a></nav></header>
 <section class="hero"><div>
 <div class="tag">● Prank kit / LCDWIKI E32R28T</div>
-<h1 aria-label="Ultimate RickRoll CYD ESP32 setup">Ultimate<br><span>RickRoll</span><br>CYD ESP32 setup</h1><p>Start with a sincere spoken greeting. Then surprise them with your own RickRoll clip on a tiny screen that keeps playing until they pull the plug.</p>
+<h1 aria-label="Ultimate RickRoll CYD ESP32 setup">Ultimate<br><span>RickRoll</span><br>CYD ESP32 setup</h1><p>Start with a sincere spoken greeting. Then surprise them with the included RickRoll clip on a tiny screen that keeps playing until they pull the plug.</p>
 <div class="links"><a class="cta" href="#editor">Set up a RickRoll ↓</a><a href="#board">What’s a CYD?</a></div>
 </div><figure id="demo"><div class="label">● On the device <span>14 seconds</span></div><video controls playsinline preload="none" aria-label="Rickroll playing on an LCDWIKI ESP32 video card" poster="../rickroll.jpg" src="../rickroll.mp4"></video>
-<figcaption>Press play to see the surprise. Bring your own clip for the install.</figcaption></figure></section>
+<figcaption>Press play to see the surprise. The 7.6-second clip and soundtrack are included.</figcaption></figure></section>
 <div class="label">4 MB ESP32 · 8 seconds of video <span>Files processed in your browser</span></div>
 <main id="editor"><section>
 <h2>01 &nbsp; Set up the surprise</h2>
@@ -23,14 +23,17 @@
 <label>Optional recording instead of computer speech<input id="voice" type="file" accept="audio/*"></label>
 <small>Up to 8 seconds. Space out initials for speech, e.g. R J.</small>
 <button id="hear">Preview greeting</button><audio controls id="player" hidden></audio>
-<h2>03 &nbsp; Choose your RickRoll</h2>
-<label>Your RickRoll video with sound<input id="clip" type="file" accept="video/*"></label>
-<small>Use a short MP4 or WebM you have permission to share. The first 8 seconds are centre-cropped to 4:3. Silent clips work too.</small>
+<h2>03 &nbsp; Your RickRoll is ready</h2>
+<p id="preset"><strong>RickRoll with sound · 7.6 seconds</strong><br>No upload needed. Personalise the greeting above, then select Generate install files.</p>
+<details><summary>Use a different video instead</summary>
+<label>Replace the included clip<input id="clip" type="file" accept="video/*"></label>
+<small>Use an MP4 or WebM you have permission to share. The first eight seconds are centre-cropped to 4:3.</small>
+<button type="button" id="restore">Use the included RickRoll again</button></details>
 </section><aside>
 <div class="label">Screen preview <span>320 × 240</span></div><canvas width="320" height="240" aria-label="Approximate greeting preview"></canvas>
 <h2>04 &nbsp; Build the surprise</h2>
 <button id="build">Generate install files</button>
-<p id="status" role="status">Choose your RickRoll to start. Use desktop Chrome or Edge for USB installation.</p>
+<p id="status" role="status">Your RickRoll is ready to start. Use desktop Chrome or Edge for USB installation.</p>
 <div id="result" hidden>
 <strong>Installing replaces the board’s firmware and media. Back up first.</strong>
 <p>Plug in the E32R28T, then select its USB serial port. Keep it connected until installation finishes.</p>
@@ -43,7 +46,7 @@
 <p><a href="https://www.amazon.co.uk/dp/B0H6LPQCNN" rel="noopener noreferrer" target="_blank">View the board used in this guide and testing on Amazon UK ↗</a></p>
 <p><strong>Check your board first.</strong> This build targets the LCDWIKI E32R28T with a classic ESP32 and 4 MB of flash. Other CYD models can have different displays and speaker wiring. Installing replaces the existing firmware and media. <a href="https://github.com/treveansalt/esp32-video-card#backup-and-manual-installation">Back up your board first.</a></p>
 <ol>
-<li>Open this page in <strong>Chrome or Edge on a computer</strong>. Enter your greeting, preview the voice and choose your video.</li>
+<li>Open this page in <strong>Chrome or Edge on a computer</strong>. Enter your greeting, preview the voice and keep the included clip or choose your own.</li>
 <li>Select <strong>Generate install files</strong>. When the card is ready, the USB button appears below the preview.</li>
 <li>Connect the board with a <strong>USB data cable</strong>. Close any serial monitor. Select <strong>Connect &amp; install via USB</strong>, choose the board’s USB serial port (often CH340), then click <strong>Connect</strong>.</li>
 <li>Choose <strong>Install</strong> and confirm. Keep the cable connected until installation finishes. You can skip the download button when installing directly.</li>

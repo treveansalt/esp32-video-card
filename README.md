@@ -19,7 +19,7 @@ Turn an LCDWIKI E32R28T into a standalone greeting card. Power it on to see two 
 1. Use desktop Chrome or Edge and a USB data cable. Connect a compatible speaker to the board's speaker connector. Confirm you have the **classic ESP32, 4 MB, LCDWIKI E32R28T**. Other displays and pin layouts may need firmware changes.
 2. Enter a message (17 characters) and a recipient (13 characters). Use printable ASCII. The firmware centres each line and reduces the type size to fit. The preview approximates the device font.
 3. Choose **Preview greeting**. The page uses [meSpeak](https://www.npmjs.com/package/mespeak) to synthesise English speech locally. Two or three capital letters like RJ are read separately. For a personal voice or different pronunciation, record a voice memo on your phone and select the recording instead. Keep it under eight seconds. An uploaded recording replaces speech synthesis. Preview again after edits.
-4. Pick a short video you have permission to use. A seekable H.264 MP4 with AAC audio is recommended. Use a 4:3 composition and keep faces near the centre. The editor takes up to eight seconds from the start, cropping the sides or top and bottom to fill 320 × 240. Files over 64 MB are rejected. Some WebM files lack usable timing information. Export as MP4 if conversion fails.
+4. The RickRoll page includes a 7.6-second clip with sound by default. To replace it, open **Use a different video instead**. On the personal message page, pick a short video you have permission to use. A seekable H.264 MP4 with AAC audio is recommended. Use a 4:3 composition and keep faces near the centre. The editor takes up to eight seconds from the start, cropping the sides or top and bottom to fill 320 × 240. Files over 64 MB are rejected. Some WebM files lack usable timing information. Export as MP4 if conversion fails.
 5. Select **Generate install files**. Check the preview and listen. If audio decoding fails, the page asks before making a silent clip.
 6. **Back up first. Flashing replaces your existing program and media.** Close any serial monitor. Click **Connect & install via USB**, select the board's USB serial port, then follow the prompts. The browser requires a user selection. Keep power connected. Press EN if playback does not start after installation.
 
@@ -77,7 +77,7 @@ Open http://127.0.0.1:8000/ and test with a disposable card. Commit the three re
 
 ## Scope and rights
 
-The original fixed-media card was tested on hardware. The reusable version changes storage, rendering and voice generation. Verify the complete USB installation on your own board. The demo recording and stills are for viewing only. They are not included in generated cards.
+The original fixed-media card was tested on hardware. The reusable version changes storage, rendering and voice generation. Verify the complete USB installation on your own board. The device demo and stills are separate from the RickRoll preset. Only the prank page uses the preset, unless you supply a replacement. The preset contains the soundtrack followed by 76 length-prefixed JPEGs. Third-party media rights remain with their respective owners.
 
 No project licence has been granted yet. GitHub's template control allows making a repository copy. Ask the author for permission before redistributing or modifying the code beyond rights already granted. Dependencies retain their own terms. See [third-party notes](THIRD_PARTY.md).
 
