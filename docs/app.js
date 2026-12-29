@@ -129,7 +129,7 @@ async function install(media){
   if(!navigator.serial)return status('Download ready. USB installation needs desktop Chrome or Edge over HTTPS.')
   await import('https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module')
   const el=document.createElement('esp-web-install-button')
-  el.manifest=url(JSON.stringify({name:'Pocket Post',version:'1.0',builds:[{chipFamily:'ESP32',parts}]}),'application/json')
+  el.manifest=url(JSON.stringify({name:'CYD ESP32 video card generator',version:'1.0',builds:[{chipFamily:'ESP32',parts}]}),'application/json')
   const btn=document.createElement('button')
   btn.slot='activate'
   btn.textContent='Connect & install via USB'
